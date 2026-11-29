@@ -1,0 +1,21 @@
+{
+  "run_id": "example-not-executed",
+  "task_id": "E04-reset-state",
+  "status": "not_run",
+  "base_commit": null,
+  "model_id": null,
+  "model_revision": null,
+  "harness_version": null,
+  "engine_version": null,
+  "effort": null,
+  "tool_policy_revision": null,
+  "quantization": null,
+  "context_limit": null,
+  "elapsed_seconds": null,
+  "api_cost_usd": null,
+  "human_intervention_minutes": null,
+  "critical_gates_passed": null,
+  "quality_score": null,
+  "evidence_paths": [],
+  "limitations": ["Template only; no evaluation has been run."]
+}

@@ -1,0 +1,24 @@
+engine_automation:
+  research_checked_at: 2026-11-29
+  project_engine: null                 # Read from repository evidence.
+  project_engine_version: null
+  current_render_pipeline: null
+  integration_status: not_evaluated
+  selected_integration: none
+  upstream_url: null
+  reviewed_commit_or_release: null
+  local_editor_available: null          # Unknown until the environment is checked.
+  transport: none
+  execution_location: none
+  permitted_operations: []
+  telemetry_decision: unresolved
+  license_review: unresolved
+  smoke_test:
+    inspect: not_run
+    reversible_edit: not_run
+    save_reload: not_run
+    targeted_tests: not_run
+    rendered_playtest: not_run
+    target_build: not_run
+  evidence_directory: null
+  known_limitations: []

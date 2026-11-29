@@ -1,0 +1,24 @@
+---
+name: review-game-playtest-evidence
+description: Review recorded game playtest evidence against a design hypothesis. Use for playtest notes, recordings, telemetry, or deciding the next prototype experiment. Separate observations, interpretations, and unresolved questions.
+---
+
+# Review game playtest evidence
+
+1. Identify the design hypothesis, build or revision, test instructions, available
+   approaches, participant context, and actual supplied evidence.
+2. Separate direct observation, participant statements, and analyst inference.
+   Cite timestamps, event records, or note locations when provided.
+3. Check whether the build and protocol can answer the question. A missing mechanic
+   cannot establish that players preferred an alternative to that mechanic.
+4. Inspect confounds: prompted behavior, unequal familiarity, route difficulty,
+   tutorial failures, missing feedback, input problems, and repeated exposure.
+5. Report supporting cases and counterexamples. Do not invent participants,
+   completion rates, session counts, emotional responses, or measured results.
+6. Recommend continue, revise, or pause for the specific hypothesis, with the
+   evidence and a bounded next experiment that can resolve the main uncertainty.
+7. If only a proposed protocol exists, deliver a protocol review and label it as
+   such. Do not summarize proposed sessions as observed playtests.
+
+Use pseudonymous participant identifiers. Preserve the original meaning of notes
+and uncertainty. Do not infer voluntary preference from behavior the test required.

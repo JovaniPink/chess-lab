@@ -1,0 +1,23 @@
+{
+  "edition": "1.0.0",
+  "research_checked_at": "2026-11-29",
+  "shared_guide": "ai-game-dev-agents-skills-guide-2026.md",
+  "guide_sha256": "113682b571bce084f6c18038deb54a4f94916b7afbf2623b8429666dfa2203e7",
+  "common_files": [
+    "CHANGELOG.md",
+    "ai-game-dev-agents-skills-guide-2026.md",
+    "templates/AGENTS.md.example",
+    "templates/README.md",
+    "templates/engine-automation.yaml.example",
+    "templates/evaluation-result.json.example",
+    "templates/evaluation-task.yaml.example",
+    "templates/implement-gameplay-increment.SKILL.md.example",
+    "templates/inspect-game-repository.SKILL.md.example",
+    "templates/playtest-report.md",
+    "templates/review-game-playtest-evidence.SKILL.md.example"
+  ],
+  "policy": "Keep common files identical across adopters; maintain README.md and delivery evidence locally.",
+  "original_guide_recovered": false,
+  "paid_model_evaluations_run": false,
+  "engine_integrations_executed": false
+}
