@@ -1,0 +1,16 @@
+schema_version: 1
+task_id: E04-reset-state
+repository_commit: REQUIRED_SHA
+project_profile: REQUIRED_PROFILE
+task: "Fix reset so a new attempt starts with the specified initial state."
+critical_invariants:
+  - "No state from the prior attempt leaks into the new attempt."
+  - "Persistent settings remain unchanged."
+allowed_paths: ["REPLACE_WITH_PROJECT_PATHS"]
+forbidden_changes: ["engine upgrade", "dependency additions unrelated to task"]
+validation:
+  automated: ["REPLACE_WITH_EXISTING_CHECK_COMMAND"]
+  runtime: "Perform two attempts, reset each, and capture the resulting state."
+budget:
+  wall_minutes: 30
+  paid_inference: "disabled_until_an_explicit_budget_is_set"

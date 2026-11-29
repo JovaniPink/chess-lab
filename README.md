@@ -172,3 +172,10 @@ The review, practice, feedback, playing, and exploration modes are explicit XSta
 These guides are practical coaching frameworks, not promises of a particular rating
 gain. Their schedules and percentage allocations are starting heuristics to adjust
 against the player's own error log and available time.
+
+## AI-assisted development playbook
+
+Read the [repository adoption profile](docs/ai-game-development/README.md) for this
+project's workflow, constraints, and evaluation tasks. It links to the shared
+[November 2026 playbook](docs/ai-game-development/ai-game-dev-agents-skills-guide-2026.md)
+and [adaptable agent templates](docs/ai-game-development/templates/README.md).
