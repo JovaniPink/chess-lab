@@ -61,13 +61,13 @@
     "clsx": "2.1.1",
     "lucide-react": "1.31.0",
     "motion": "12.43.0",
-    "next": "16.3.3",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "next": "16.4.6",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
     "react-hook-form": "7.85.0",
     "tailwind-merge": "3.6.0",
     "xstate": "5.32.5",
-    "zod": "4.4.3"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@opentelemetry/api": "1.9.1",
@@ -82,21 +82,21 @@
     "@vitejs/plugin-react": "6.0.5",
     "@vitejs/plugin-rsc": "0.5.34",
     "eslint": "9.39.5",
-    "eslint-config-next": "16.3.3",
+    "eslint-config-next": "16.4.6",
     "eslint-plugin-unicorn": "65.0.1",
     "jsdom": "30.0.1",
-    "netlify-cli": "27.8.1",
+    "netlify-cli": "27.20.1",
     "nitro": "3.0.260610-beta",
     "prettier": "3.9.6",
-    "react-server-dom-webpack": "19.2.8",
+    "react-server-dom-webpack": "19.2.9",
     "tailwindcss": "4.3.3",
     "typescript": "6.0.3",
     "vinext": "1.0.0-beta.6",
-    "vite": "8.2.1",
-    "vitest": "4.1.11"
+    "vite": "8.3.4",
+    "vitest": "4.1.12"
   },
   "overrides": {
-    "sharp": "0.35.4"
+    "sharp": "0.35.5"
   },
   "type": "module",
   "displayName": "Chess Lab by Measured Studios"

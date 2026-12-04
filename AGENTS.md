@@ -23,7 +23,7 @@ Jovani Chess Lab is a focused chess-analysis and training application. It uses N
 | `corepack npm run build`              | Build and validate the Nitro/Netlify artifact           |
 | `corepack npm run test:artifact`      | Smoke-test the packaged Netlify runtime                 |
 | `corepack npm run audit:production`   | Reject high-severity production dependency findings     |
-| `corepack npm run audit:dependencies` | Audit the full graph; no advisory exception is accepted |
+| `corepack npm run audit:dependencies` | Audit the full graph; accept only documented exceptions |
 | `corepack npm run test-all`           | Run every required Netlify-focused quality gate         |
 | `corepack npm run format`             | Format the repository with Prettier                     |
 

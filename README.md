@@ -106,8 +106,9 @@ corepack npm run test:artifact
 ```
 
 `corepack npm run test-all` includes the production audit and a full dependency audit. The latter
-runs npm's complete audit and currently accepts no advisory at any severity; every finding fails.
-The transitive guard rejects Sharp versions older than 0.35.4, requires the Netlify CLI 27.8
+runs npm's complete audit and accepts only the exact, expiring development-only exception documented
+in [docs/dependency-security.md](docs/dependency-security.md); any other finding fails.
+The transitive guard rejects Sharp versions older than 0.35.5, requires the Netlify CLI 27.8
 toolchain, and prevents the lockfile from reintroducing the removed `extract-zip` and `image-size`
 paths. Do not use `npm audit fix --force` or downgrade the runtime toolchain merely to make the
 audit green. The narrow Sharp override, the retired `extract-zip` exception, and removal criteria
