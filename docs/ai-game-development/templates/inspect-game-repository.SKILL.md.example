@@ -1,0 +1,24 @@
+---
+name: inspect-game-repository
+description: Inspect a game-related repository before planning or changing it. Use for onboarding, uncertain project state, or selecting the next bounded development task. Return an evidence-backed project profile and a concrete next step.
+---
+
+# Inspect a game repository
+
+1. Read the current user task and applicable repository instructions. Preserve
+   existing owner decisions and unrelated work.
+2. Identify the revision and inspect README files, manifests, source folders,
+   scenes, assets, build configuration, and relevant existing checks.
+3. Classify the observed state: concept documents, prototype, runnable game,
+   mod, shared tooling, or reference collection. Cite file paths. Mark unknowns.
+4. Determine engine/framework and version from actual configuration. Locate
+   the observed entry point and startup procedure, or state that none exists.
+5. Separate documented commands from commands actually executed. Check which
+   tools are available; do not infer editor, device, or service access.
+6. Map the requested outcome to the smallest useful next action. A documents-only
+   project may need an experiment specification before implementation.
+7. Return facts with paths, scope constraints, available checks, uncertainties,
+   and the proposed next action with its acceptance evidence.
+
+Do not scaffold a game, install dependencies, purchase services, change repository
+visibility, or alter project decisions as a side effect of this inspection.
