@@ -28,8 +28,8 @@ if (
 ) {
   failures.push("the npm 12.0.2 bootstrap boundary must remain explicit");
 }
-if (nvmRuntime.trim() !== "22.23.5") {
-  failures.push(".nvmrc must select Node 22.23.5");
+if (nvmRuntime.trim() !== "22.24.0") {
+  failures.push(".nvmrc must select Node 22.24.0");
 }
 if (project.devDependencies?.eslint !== "9.39.5") {
   failures.push("ESLint must remain on the peer-compatible 9.39.5 line");
@@ -63,7 +63,7 @@ if (!netlify.includes('command = "corepack npm run build"')) {
   failures.push("Netlify must execute the integrity-pinned npm build command");
 }
 for (const [name, value] of [
-  ["NODE_VERSION", "22.23.5"],
+  ["NODE_VERSION", "22.24.0"],
   ["NPM_VERSION", "12.0.2"],
 ]) {
   if (!netlify.includes(`${name} = "${value}"`)) {
