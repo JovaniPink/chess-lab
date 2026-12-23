@@ -21,9 +21,10 @@ try {
   );
 }
 
-// Owner-approved 2026-12-04 and documented in docs/dependency-security.md. Each entry lists the exact
-// packages or advisories that cause it. Anything new, changed, fixed, or shipped to production fails.
-const exceptionExpires = "2026-12-31";
+// Owner-approved 2026-12-04 and renewed 2026-12-23 under D6(d) Option A (documented in
+// docs/dependency-security.md). Each entry lists the exact packages or advisories that cause it.
+// Anything new, changed, fixed, or shipped to production fails.
+const exceptionExpires = "2027-02-21";
 const allowedFindings = {
   "@netlify/build": {
     severity: "moderate",
@@ -39,12 +40,7 @@ const allowedFindings = {
   minimatch: { severity: "moderate", causes: ["GHSA-c859-jr93-m5j4", "GHSA-g3hv-75wg-m249"] },
   "netlify-cli": {
     severity: "moderate",
-    causes: [
-      "@netlify/build",
-      "@netlify/build-info",
-      "@netlify/dev",
-      "@netlify/zip-it-and-ship-it",
-    ],
+    causes: ["@netlify/build", "@netlify/dev", "@netlify/zip-it-and-ship-it"],
   },
   "readdir-glob": { severity: "moderate", causes: ["minimatch"] },
   satori: { severity: "moderate", causes: ["GHSA-wx4j-mvgx-mqwp"] },
