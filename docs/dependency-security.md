@@ -9,8 +9,9 @@ behavior remains available through `corepack npm run audit:raw`.
 
 ## Time-bounded development exceptions
 
-Approved by the owner on 2026-12-04, against npm 12.0.2 and Netlify CLI 27.20.1. Expires
-2026-12-31, after which the audit fails until this is reviewed again.
+Approved by the owner on 2026-12-04 and renewed on 2026-12-23 (D6(d) Option A), against npm 12.0.2,
+`vinext@1.0.0-beta.6`, and Netlify CLI 27.20.1. Expires 2027-02-21 (60-day review window), after
+which the audit fails until this is reviewed again.
 
 | Package                       | Development-only path               | Why it has no compatible fix                                                          |
 | ----------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------- |
