@@ -1,0 +1,30 @@
+---
+name: implement-gameplay-increment
+description: Implement an authorized, bounded gameplay change in an existing game project. Use when the target behavior and repository are identifiable. Produce the smallest coherent change with evidence appropriate to the available environment.
+---
+
+# Implement a gameplay increment
+
+1. Read applicable instructions, the current task, existing implementation, and
+   relevant tests. Confirm the actual project and available execution tools.
+2. State the player-visible outcome, exclusions, and baseline. For a plans-only
+   repository, proceed with an explicitly requested bootstrap when feasible. If
+   implementation is not requested or the required environment is unavailable,
+   prepare the useful specification or source work that is authorized, identify
+   what remains, and do not invent runnable code claims.
+3. Identify state ownership, input, scene or asset references, persistence impact,
+   and acceptance cases. Reuse established project patterns where appropriate.
+4. Make the smallest coherent authorized change. Preserve engine metadata,
+   serialized references, project conventions, and unrelated work.
+5. Run the repository's relevant checks when available. Use editor or build tools
+   only when actually accessible and appropriate to the task.
+6. Investigate failures introduced by the change. Add checks for concrete risks;
+   do not produce superficial tests that merely restate the implementation.
+7. Report the change, evidence, limitations, and next unresolved product question.
+   Distinguish static review, automated execution, editor observation, standalone
+   build execution, and player playtest evidence.
+
+Use existing authorized access. Do not expand permissions, install an unreviewed
+MCP server, introduce paid dependencies, or publish a build as incidental setup.
+Check the task's authorization for those separate actions if they become necessary.
+Do not claim the game was played when only source or build checks were possible.
