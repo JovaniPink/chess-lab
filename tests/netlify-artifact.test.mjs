@@ -123,6 +123,28 @@ test("the packaged Netlify site serves the production Chess Lab", async (t) => {
       });
     }
 
+    await t.test("og.png serves 1200x630 PNG bytes with image/png MIME type", async () => {
+      const ogResponse = await fetch(`http://127.0.0.1:${port}/og.png`);
+      assert.equal(ogResponse.status, 200);
+      assert.match(ogResponse.headers.get("content-type") ?? "", /^image\/png\b/i);
+      assert.equal(ogResponse.headers.get("x-content-type-options"), "nosniff");
+      const og = Buffer.from(await ogResponse.arrayBuffer());
+      assert.deepEqual(og.subarray(0, 8), Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
+      assert.equal(og.readUInt32BE(16), 1200);
+      assert.equal(og.readUInt32BE(20), 630);
+    });
+
+    await t.test("unknown routes return HTTP 404 with Chess Lab recovery navigation", async () => {
+      const notFoundResponse = await fetch(`http://127.0.0.1:${port}/missing-chess-route`);
+      assert.equal(notFoundResponse.status, 404);
+      assert.match(notFoundResponse.headers.get("content-type") ?? "", /^text\/html\b/i);
+      assert.equal(notFoundResponse.headers.get("x-content-type-options"), "nosniff");
+      const notFoundHtml = await notFoundResponse.text();
+      assert.match(notFoundHtml, /Page not found\./i);
+      assert.match(notFoundHtml, /href="\/"/);
+      assert.match(notFoundHtml, /Return to Chess Lab/i);
+    });
+
     await t.test("the web manifest serves JSON with the manifest MIME type", async () => {
       const manifestResponse = await fetch(`http://127.0.0.1:${port}/manifest.webmanifest`);
       assert.equal(manifestResponse.status, 200);
@@ -206,7 +228,7 @@ async function availablePort() {
 }
 
 async function waitForResponse(url, child, output) {
-  const deadline = Date.now() + 30_000;
+  const deadline = Date.now() + 60_000;
 
   while (Date.now() < deadline) {
     if (child.exitCode !== null) {

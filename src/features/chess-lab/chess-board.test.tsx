@@ -33,5 +33,24 @@ describe("ChessBoard promotion", () => {
     await user.click(screen.getByRole("gridcell", { name: "a8, empty, legal destination" }));
     await user.click(screen.getByRole("button", { name: "knight" }));
     expect(onMove).toHaveBeenCalledWith("a7", "a8", "n");
+    expect(screen.getByRole("gridcell", { name: /^a8,/ })).toHaveFocus();
+  });
+
+  it("renders a valid ARIA grid with eight semantic rows and sixty-four gridcells", () => {
+    render(
+      <ChessBoard
+        chess={new Chess()}
+        flipped={false}
+        interactive
+        positionLabel="starting position"
+        onMove={vi.fn(() => true)}
+      />,
+    );
+
+    const grid = screen.getByRole("grid", { name: "Chess board: starting position" });
+    const rows = screen.getAllByRole("row");
+    expect(rows).toHaveLength(8);
+    expect(screen.getAllByRole("gridcell")).toHaveLength(64);
+    expect([...grid.children].every((child) => child.getAttribute("role") === "row")).toBe(true);
   });
 });

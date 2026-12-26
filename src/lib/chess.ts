@@ -2,6 +2,9 @@ import { Chess, type PieceSymbol, type Square } from "chess.js";
 import { z } from "zod";
 import type { Lesson, MoveRecord, ParsedGame } from "@/types/chess";
 
+// Keep Zod v4 compatible with strict CSP (`script-src` without `'unsafe-eval'`).
+z.config({ jitless: true });
+
 export const pgnImportSchema = z.object({
   pgn: z
     .string()
