@@ -1,5 +1,6 @@
 import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { jovaniStudy } from "@/content/jovani-study";
 import { chessAtPly, moveFromSan, parsePgn, pgnImportSchema, playMove } from "@/lib/chess";
 import { lessonSchema } from "@/types/chess";
@@ -91,5 +92,10 @@ describe("bundled chess study", () => {
       }).success,
     ).toBe(false);
     expect(lessonSchema.safeParse({ ...lesson, correctSan: "e5" }).success).toBe(false);
+  });
+
+  it("configures Zod jitless mode so strict CSP never sees eval probes", () => {
+    expect(z.config().jitless).toBe(true);
+    expect(pgnImportSchema.safeParse({ pgn: jovaniStudy.pgn }).success).toBe(true);
   });
 });

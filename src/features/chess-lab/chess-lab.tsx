@@ -413,7 +413,6 @@ export function ChessLab() {
             />
 
             <ChessBoard
-              key={`${positionLabel}-${flipped}`}
               chess={boardChess}
               flipped={flipped}
               interactive={inExplore || state.matches("practice")}

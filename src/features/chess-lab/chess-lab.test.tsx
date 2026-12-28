@@ -220,13 +220,25 @@ describe("ChessLab", () => {
     expect(screen.getByRole("gridcell", { name: "a8, white queen" })).toBeVisible();
   });
 
-  it("closes the PGN dialog when its native cancel event fires", async () => {
+  it("closes the PGN dialog when its native cancel event fires and resets cleanly on reopen", async () => {
     const user = userEvent.setup();
     render(<ChessLab />);
     await user.click(screen.getByRole("button", { name: "Load PGN" }));
     const dialog = screen.getByRole("dialog", { name: "Load a PGN to replay" });
+    fireEvent.change(screen.getByLabelText("PGN notation"), {
+      target: { value: "not a chess game" },
+    });
+    await user.click(screen.getByRole("button", { name: "Validate & load" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("could not be parsed");
+
     fireEvent(dialog, new Event("cancel", { bubbles: false, cancelable: true }));
     await waitFor(() => expect(dialog).not.toHaveAttribute("open"));
+
+    await user.click(screen.getByRole("button", { name: "Load PGN" }));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByLabelText<HTMLTextAreaElement>("PGN notation").value).toContain(
+      '[White "Jovani Pink"]',
+    );
   });
 
   it("keeps the player rows aligned with the board orientation", async () => {
@@ -242,5 +254,31 @@ describe("ChessLab", () => {
     await user.click(screen.getByRole("button", { name: "Flip board" }));
     expect(playerRows()[0]).toHaveAttribute("data-player-color", "w");
     expect(playerRows()[1]).toHaveAttribute("data-player-color", "b");
+  });
+
+  it("keeps keyboard focus on the destination square across exploration moves and clears selection on flip", async () => {
+    const user = userEvent.setup();
+    render(<ChessLab />);
+
+    await user.click(screen.getByRole("button", { name: "Explore variations" }));
+    const e2 = screen.getByRole("gridcell", { name: "e2, white pawn" });
+    e2.focus();
+    await user.keyboard("{Enter}");
+    expect(e2).toHaveAttribute("aria-selected", "true");
+
+    await user.keyboard("{ArrowUp}{ArrowUp}{Enter}");
+    expect(screen.getByLabelText("Variation moves")).toHaveTextContent("e4");
+    const e4 = screen.getByRole("gridcell", { name: "e4, white pawn" });
+    expect(e4).toHaveFocus();
+    expect(e4).toHaveAttribute("tabindex", "0");
+
+    const e7 = screen.getByRole("gridcell", { name: "e7, black pawn" });
+    await user.click(e7);
+    expect(e7).toHaveAttribute("aria-selected", "true");
+    await user.click(screen.getByRole("button", { name: "Flip board" }));
+    expect(screen.getByRole("gridcell", { name: "e7, black pawn" })).toHaveAttribute(
+      "aria-selected",
+      "false",
+    );
   });
 });

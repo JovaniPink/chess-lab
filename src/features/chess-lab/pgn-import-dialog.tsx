@@ -18,26 +18,17 @@ type PgnImportDialogProps = {
 
 export function PgnImportDialog({ open, defaultPgn, onClose, onLoad }: PgnImportDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const form = useForm<PgnImportValues>({
-    resolver: zodResolver(pgnImportSchema),
-    defaultValues: { pgn: defaultPgn },
-  });
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (open && !dialog.open) {
-      form.reset({ pgn: defaultPgn });
       dialog.showModal();
     } else if (!open && dialog.open) {
       dialog.close();
     }
-  }, [defaultPgn, form, open]);
-
-  function submit(values: PgnImportValues) {
-    onLoad(parsePgn(values.pgn));
-  }
+  }, [open]);
 
   return (
     <dialog
@@ -64,23 +55,46 @@ export function PgnImportDialog({ open, defaultPgn, onClose, onLoad }: PgnImport
         games stay only in this open tab and support legal replay, human-first review, and free
         exploration.
       </p>
-      <form onSubmit={form.handleSubmit(submit)}>
-        <label htmlFor="pgn-input">PGN notation</label>
-        <textarea id="pgn-input" {...form.register("pgn")} rows={10} autoFocus />
-        {form.formState.errors.pgn && (
-          <p className="form-error" role="alert">
-            <CircleAlert size={14} /> {form.formState.errors.pgn.message}
-          </p>
-        )}
-        <div className="modal-actions">
-          <Button tone="ghost" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" tone="primary">
-            Validate &amp; load
-          </Button>
-        </div>
-      </form>
+      {open ? <PgnImportForm defaultPgn={defaultPgn} onClose={onClose} onLoad={onLoad} /> : null}
     </dialog>
+  );
+}
+
+function PgnImportForm({
+  defaultPgn,
+  onClose,
+  onLoad,
+}: {
+  defaultPgn: string;
+  onClose: () => void;
+  onLoad: (game: ParsedGame) => void;
+}) {
+  const form = useForm<PgnImportValues>({
+    resolver: zodResolver(pgnImportSchema),
+    defaultValues: { pgn: defaultPgn },
+  });
+
+  function submit(values: PgnImportValues) {
+    onLoad(parsePgn(values.pgn));
+  }
+
+  return (
+    <form onSubmit={form.handleSubmit(submit)}>
+      <label htmlFor="pgn-input">PGN notation</label>
+      <textarea id="pgn-input" {...form.register("pgn")} rows={10} autoFocus />
+      {form.formState.errors.pgn && (
+        <p className="form-error" role="alert">
+          <CircleAlert size={14} /> {form.formState.errors.pgn.message}
+        </p>
+      )}
+      <div className="modal-actions">
+        <Button tone="ghost" onClick={onClose}>
+          Cancel
+        </Button>
+        <Button type="submit" tone="primary">
+          Validate &amp; load
+        </Button>
+      </div>
+    </form>
   );
 }

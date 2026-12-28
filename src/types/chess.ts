@@ -1,6 +1,9 @@
 import type { Color, PieceSymbol, Square } from "chess.js";
 import { z } from "zod";
 
+// Keep Zod v4 compatible with strict CSP (`script-src` without `'unsafe-eval'`).
+z.config({ jitless: true });
+
 export const squareSchema = z.string().regex(/^[a-h][1-8]$/);
 
 export const candidateMoveSchema = z.object({
